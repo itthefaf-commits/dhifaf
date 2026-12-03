@@ -164,8 +164,14 @@ const GOV={
       {y:"2026",t:"محضر استقالة عضو وانتخاب عضو بديل في مجلس الإدارة",s:"11-8-2026",url:D+"ga-extra-2026-08-11.pdf"},
       {y:"2026",t:"محضر تعديل اسم الجمعية وتصنيفها",s:"9-2-2026",url:D+"ga-extra-2026-02-09-name.pdf"},
       {y:"2026",t:"محضر تعديل اللائحة الأساسية",s:"9-2-2026",url:D+"ga-extra-2026-02-09-bylaw.pdf"}]},
-    {i:"book",t:"التقارير السنوية",d:"تقارير الجمعية السنوية وتقارير برامجها وأنشطتها.",docs:[
-      {t:"التقرير السنوي",s:""},{t:"تقارير البرامج والأنشطة",s:""}]},
+    {i:"book",t:"التقارير",d:"تقارير الجمعية السنوية والتقارير الختامية لمشاريعها.",docs:[
+      {y:"2026",t:"التقرير الختامي لمشروع سلة البركة",s:"بدعم من مؤسسة حمد المحيسن الخيرية",url:D+"report-baraka-basket-almuhaisen.pdf"},
+      {y:"2026",t:"التقرير الختامي لمشروع سلة بركة — مكة 2026م",s:"",url:D+"report-baraka-basket-makkah-2026.pdf"},
+      {y:"2026",t:"تقرير مشروع أجهزة تحلية منازل الأسر",s:"بالشراكة مع جمعية سقيا الحاج والمعتمر — 73 أسرة مستفيدة",url:D+"report-water-desalination.pdf"},
+      {y:"2026",t:"تقرير مشروع الأجهزة الكهربائية للمحتاجين",s:"بتمويل من منصة إحسان",url:D+"report-electrical-appliances.pdf"},
+      {y:"2026",t:"تقرير مشروع نادي الطفل",s:"بدعم من مؤسسة سامي علي الجفالي",url:D+"report-child-club.pdf"},
+      {y:"2026",t:"تقرير مشروع ابن بطوطة",s:"بدعم من مؤسسة إبراهيم العضيب الخيرية",url:D+"report-ibn-battuta.pdf"},
+      {t:"التقرير السنوي",s:""}]},
     {i:"chart",t:"الأثر الاجتماعي",d:"إحصائيات الخدمات المقدمة وتقارير قياس الأثر.",docs:[
       {t:"إحصائيات الخدمات المقدمة",s:""},{t:"تقرير قياس الأثر الاجتماعي",s:""}],x:"stats"},
     {i:"target",t:"الخطط التشغيلية",d:"الأهداف الاستراتيجية والخطط التشغيلية للجمعية.",docs:[
@@ -231,4 +237,99 @@ document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
     }catch(e){console.log('[dhifaf]',e)}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+
+/* ===== طلب الانضمام إلى الجمعية العمومية ===== */
+(function(){
+  if(window.__dhJoin) return; window.__dhJoin=true;
+  var TO='Thefafhad@gmail.com';
+  var p=location.pathname.replace(/\/+$/,'');
+  var HOME=(p===''||p==='/ar'||p==='/en'||!!window.DH_FORCE);
+  var css='#dh-join-band{font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;direction:rtl;background:#2B2A27;color:#FAF6EF;padding:2.6rem 1.2rem;position:relative;overflow:hidden}'
+  +'#dh-join-band .jb-in{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}'
+  +'#dh-join-band small{color:#E3C88F;font-weight:600;letter-spacing:.02em}#dh-join-band h2{font-size:1.6rem;margin:.3rem 0 .4rem;color:#fff;font-weight:700}#dh-join-band p{margin:0;color:#d9d2c4;max-width:560px;line-height:1.8}'
+  +'.dh-join-btn{display:inline-flex;align-items:center;gap:.5rem;background:#C3994A;color:#fff!important;border:0;border-radius:999px;padding:.9rem 1.8rem;font:600 1rem "IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;cursor:pointer;box-shadow:0 10px 24px -12px rgba(195,153,74,.9);transition:.25s;text-decoration:none;white-space:nowrap}.dh-join-btn:hover{background:#A27A30}'
+  +'#dh-join-m{position:fixed;inset:0;z-index:100000;display:none;align-items:flex-start;justify-content:center;background:rgba(43,42,39,.6);overflow-y:auto;padding:4vh 1rem;direction:rtl;font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif}#dh-join-m.on{display:flex}'
+  +'#dh-join-m .jm{background:#FFFDF9;border-radius:18px;max-width:620px;width:100%;padding:1.8rem 1.6rem;box-shadow:0 18px 50px -24px rgba(43,42,39,.5);position:relative;color:#2B2A27}'
+  +'#dh-join-m h3{margin:0 0 .3rem;font-size:1.35rem}#dh-join-m .jm-sub{color:#6F6A61;margin:0 0 1.2rem;font-size:.92rem}'
+  +'#dh-join-m .jx{position:absolute;top:.9rem;left:.9rem;background:#F2E8D6;border:0;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;color:#2B2A27}'
+  +'#dh-join-m .jg{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem}#dh-join-m .jf{display:flex;flex-direction:column;gap:.35rem}#dh-join-m .jf.w{grid-column:1/-1}'
+  +'#dh-join-m label{font-weight:600;font-size:.9rem}#dh-join-m label i{color:#b23b3b;font-style:normal}'
+  +'#dh-join-m input[type=text],#dh-join-m input[type=tel],#dh-join-m input[type=email],#dh-join-m input[type=date],#dh-join-m select{border:1px solid #E9DDC7;border-radius:10px;padding:.7rem .8rem;font:inherit;background:#fff;color:#2B2A27;width:100%;box-sizing:border-box}'
+  +'#dh-join-m input:focus,#dh-join-m select:focus{outline:2px solid #E3C88F;border-color:#C3994A}'
+  +'#dh-join-m .jr{display:flex;gap:.6rem}#dh-join-m .jr label{flex:1;display:flex;align-items:center;gap:.45rem;border:1px solid #E9DDC7;border-radius:10px;padding:.65rem .8rem;cursor:pointer;font-weight:500;background:#fff}'
+  +'#dh-join-m .jc{display:flex;gap:.55rem;align-items:flex-start;font-weight:500;font-size:.9rem;line-height:1.7}#dh-join-m .jc input{margin-top:.35rem;accent-color:#C3994A;width:17px;height:17px;flex:none}'
+  +'#dh-join-m .jerr{color:#b23b3b;font-size:.85rem;min-height:1.2em;margin-top:.6rem}#dh-join-m .jm .dh-join-btn{width:100%;justify-content:center;margin-top:.4rem}#dh-join-m .dh-join-btn[disabled]{opacity:.6;cursor:wait}'
+  +'#dh-join-m .jok{text-align:center;padding:1.5rem .5rem}#dh-join-m .jok .ck{width:64px;height:64px;border-radius:50%;background:#F2E8D6;color:#A27A30;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:2rem}#dh-join-m .jok p{font-size:1.1rem;line-height:1.9;margin:0}'
+  +'@media(max-width:600px){#dh-join-m .jg{grid-template-columns:1fr}#dh-join-band h2{font-size:1.3rem}#dh-join-m .jr{flex-direction:column}}';
+  function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild;}
+  var FORM='<div id="dh-join-m" role="dialog" aria-modal="true" aria-labelledby="dh-join-t"><div class="jm">'
+  +'<button type="button" class="jx" aria-label="إغلاق">×</button>'
+  +'<div class="jbody"><h3 id="dh-join-t">طلب الانضمام إلى الجمعية العمومية</h3><p class="jm-sub">جمعية ضفاف للخدمات الإنسانية</p>'
+  +'<form novalidate><div class="jg">'
+  +'<div class="jf w"><label for="j1">الاسم الرباعي <i>*</i></label><input id="j1" name="الاسم الرباعي" type="text" autocomplete="name" required></div>'
+  +'<div class="jf"><label for="j2">رقم الهوية الوطنية <i>*</i></label><input id="j2" name="رقم الهوية الوطنية" type="text" inputmode="numeric" maxlength="10" required></div>'
+  +'<div class="jf"><label for="j3">تاريخ الميلاد <i>*</i></label><input id="j3" name="تاريخ الميلاد" type="date" required></div>'
+  +'<div class="jf"><label for="j4">رقم الجوال <i>*</i></label><input id="j4" name="رقم الجوال" type="tel" inputmode="numeric" maxlength="10" placeholder="05xxxxxxxx" required></div>'
+  +'<div class="jf"><label for="j5">البريد الإلكتروني <i>*</i></label><input id="j5" name="البريد الإلكتروني" type="email" autocomplete="email" required></div>'
+  +'<div class="jf w"><label for="j6">مدينة الإقامة <i>*</i></label><input id="j6" name="مدينة الإقامة" type="text" required></div>'
+  +'<div class="jf w"><label>نوع العضوية المطلوبة <i>*</i></label><div class="jr"><label><input type="radio" name="نوع العضوية" value="عضو عامل" required>عضو عامل</label><label><input type="radio" name="نوع العضوية" value="عضو منتسب">عضو منتسب</label></div></div>'
+  +'<div class="jf w"><label class="jc"><input type="checkbox" name="إقرار" value="نعم" required>أُقرّ بصحة البيانات المدخلة، وألتزم باللائحة الأساسية للجمعية.</label></div>'
+  +'<div class="jf w"><label class="jc"><input type="checkbox" name="موافقة" value="نعم" required>أوافق على استخدام بياناتي لأغراض العضوية فقط.</label></div>'
+  +'</div><div class="jerr" aria-live="polite"></div><button type="submit" class="dh-join-btn">إرسال الطلب</button></form></div></div></div>';
+  var BAND='<section id="dh-join-band"><div class="jb-in"><div><small>الجمعية العمومية</small><h2>كن عضوًا في الجمعية العمومية</h2><p>شاركنا في رسم توجهات ضفاف ومتابعة أعمالها، وقدّم طلب انضمامك إلكترونيًا.</p></div><button type="button" class="dh-join-btn" data-dh-join>طلب الانضمام إلى الجمعية العمومية</button></div></section>';
+  var m;
+  function open(){build();m.classList.add('on');document.documentElement.style.overflow='hidden';setTimeout(function(){var f=m.querySelector('#j1');f&&f.focus()},50);}
+  function close(){if(!m)return;m.classList.remove('on');document.documentElement.style.overflow='';if(location.hash==='#join'){try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}}}
+  function build(){
+    if(m)return;
+    m=el(FORM);document.body.appendChild(m);
+    m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.jx'))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+    var f=m.querySelector('form'),er=m.querySelector('.jerr'),btn=f.querySelector('button[type=submit]');
+    f.addEventListener('submit',function(e){
+      e.preventDefault();er.textContent='';
+      var v=function(id){return (m.querySelector('#'+id).value||'').trim()};
+      var ar=function(s){return s.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})};
+      var name=v('j1'),nid=ar(v('j2')),dob=v('j3'),mob=ar(v('j4')),mail=v('j5'),city=v('j6');
+      var type=(f.querySelector('input[name="نوع العضوية"]:checked')||{}).value;
+      var c1=f.querySelector('input[name="إقرار"]').checked,c2=f.querySelector('input[name="موافقة"]').checked;
+      var msg='';
+      if(name.split(/\s+/).filter(Boolean).length<4)msg='يرجى كتابة الاسم الرباعي.';
+      else if(!/^[12]\d{9}$/.test(nid))msg='رقم الهوية يجب أن يكون 10 أرقام.';
+      else if(!dob)msg='يرجى إدخال تاريخ الميلاد.';
+      else if(!/^05\d{8}$/.test(mob))msg='رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام.';
+      else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))msg='يرجى إدخال بريد إلكتروني صحيح.';
+      else if(!city)msg='يرجى إدخال مدينة الإقامة.';
+      else if(!type)msg='يرجى اختيار نوع العضوية.';
+      else if(!c1||!c2)msg='يرجى الموافقة على الإقرار واستخدام البيانات.';
+      if(msg){er.textContent=msg;return;}
+      btn.disabled=true;btn.textContent='جارٍ الإرسال…';
+      var data={'_subject':'طلب انضمام إلى الجمعية العمومية — '+name,'_template':'table','_captcha':'false',
+        'الاسم الرباعي':name,'رقم الهوية الوطنية':nid,'تاريخ الميلاد':dob,'رقم الجوال':mob,'البريد الإلكتروني':mail,'مدينة الإقامة':city,'نوع العضوية المطلوبة':type,
+        'إقرار بصحة البيانات والالتزام باللائحة الأساسية':'نعم','موافقة على استخدام البيانات لأغراض العضوية فقط':'نعم','_replyto':mail};
+      fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success==='false'||j.success===false)throw j;return j})})
+      .then(function(){m.querySelector('.jbody').innerHTML='<div class="jok"><div class="ck">✓</div><p>نشكر لكم اهتمامكم، تم استلام طلبكم وسيتم التواصل معكم بعد دراسته.</p><button type="button" class="dh-join-btn" style="margin-top:1.4rem" onclick="this.closest(\'#dh-join-m\').querySelector(\'.jx\').click()">إغلاق</button></div>';})
+      .catch(function(){btn.disabled=false;btn.textContent='إرسال الطلب';er.textContent='تعذّر إرسال الطلب، يرجى المحاولة مرة أخرى.';});
+    });
+  }
+  function init(){
+    if(!document.getElementById('dh-join-css')){var s=document.createElement('style');s.id='dh-join-css';s.textContent=css;document.head.appendChild(s);}
+    document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-dh-join],a[href$="#join"]');if(t){e.preventDefault();open();}},true);
+    if(location.hash==='#join')open();
+    if(HOME){
+      var n=0,iv=setInterval(function(){
+        var top=document.getElementById('dh-top');
+        if(top&&!document.getElementById('dh-join-band')){
+          var acts=top.querySelector('.dh-hero-actions');
+          if(acts&&!acts.querySelector('[data-dh-join]')){var b=document.createElement('a');b.href='#join';b.className='dh-btn dh-btn-line';b.setAttribute('data-dh-join','');b.textContent='انضم للجمعية العمومية';acts.appendChild(b);}
+          var band=el(BAND);var st=top.querySelector('.dh-stats');if(st&&st.parentNode)st.parentNode.insertBefore(band,st.nextSibling);else top.appendChild(band);
+          clearInterval(iv);
+        }
+        if(++n>40)clearInterval(iv);
+      },250);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
